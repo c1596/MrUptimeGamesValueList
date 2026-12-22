@@ -762,6 +762,14 @@
             sb.from('profiles').select('*').eq('id', state.auth.user.id).maybeSingle(),
             sb.from('user_permissions').select('*').eq('user_id', state.auth.user.id).maybeSingle(),
           ]);
+          if (pRes.error) {
+            console.error('Profile query error:', pRes.error);
+            toast('Ошибка профиля: ' + pRes.error.message, 'error');
+          }
+          if (permRes.error) {
+            console.error('Permissions query error:', permRes.error);
+          }
+          console.log('[AUTH] user id:', state.auth.user.id, 'profile data:', pRes.data);
           state.auth.profile = pRes.data || { id: state.auth.user.id, username: state.auth.user.user_metadata?.username || 'Player', role: 'user', created_at: state.auth.user.created_at };
           state.auth.perms = permRes.data || { user_id: state.auth.user.id, allowed_games: ['atd', 'ad'] };
           if (isAdminOrOwner()) await fetchAdminData(false);
@@ -795,10 +803,12 @@
           const { data } = await sb.auth.getSession();
           state.auth.user = data?.session?.user || null;
           await loadCurrentUserProfile();
-          sb.auth.onAuthStateChange(async (_ev, session) => {
+          sb.auth.onAuthStateChange((_ev, session) => {
             state.auth.user = session?.user || null;
-            await loadCurrentUserProfile();
-            render();
+            setTimeout(async () => {
+              await loadCurrentUserProfile();
+              render();
+            }, 0);
           });
         } catch {} finally {
           state.auth.ready = true;
