@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mruptime Values — Alliance Tower Defense & Alliance Defense</title>
-
+  <link rel="icon" type="image/png" href="./picture.png" />
+  <link rel="apple-touch-icon" href="./picture.png" />
   <!-- Font: Inter (Cyrillic + Latin) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -188,12 +189,12 @@
 
       const I18N = {
         ru: {
-          brandSub: 'Валв-листы и трейды',
-          navHome: 'Игры', navList: 'Валв-лист', navCalc: 'Калькулятор', navTrades: 'Лайв трейды', navAdmin: 'Админка',
+          brandSub: 'Официальный трейд-портал',
+          navHome: 'Игры', navList: 'Валв-лист', navCalc: 'Калькулятор', navTrades: 'Лайв трейды', navEditor: 'Редактор', navAdmin: 'Админка',
           signIn: 'Войти', signUp: 'Регистрация', signOut: 'Выйти',
           themeToLight: 'Светлая тема', themeToDark: 'Тёмная тема',
           dbOnline: 'База онлайн', dbOffline: 'Оффлайн / Демо',
-          footerNote: 'Неофициальный трейд-портал сообщества Mruptime Games.',
+          footerNote: 'Официальный трейд-портал Mruptime Games.',
           footerSaved: 'Все правки и лайв-трейды сохраняются в Supabase.',
           homeTitle: 'Выбор игры',
           homeSubtitle: 'Актуальные цены (Value), спрос, история изменений, трейд-калькулятор и лайв-трейды.',
@@ -302,14 +303,19 @@
           act_perm_update: 'Права пользователя', act_rarity_save: 'Редкость', act_rarity_delete: 'Удаление редкости',
           act_banner_update: 'Баннер игры', act_seed_data: 'Стартовый набор',
           confirmBtn: 'Подтвердить', rlsHint: 'Ошибка прав доступа в БД. Проверьте роль owner/admin в таблице profiles.',
+          editorTitle: 'Быстрый редактор', editorSubtitle: 'Таблица для массового и быстрого изменения фото, цен, спроса, редкостей и стабильности.',
+          editorSearchPlaceholder: 'Поиск по названию…', editorSavedRow: 'Сохранено: {name}', editorSaveBtn: 'Сохранить',
+          editorNoRows: 'Нет юнитов для отображения.', editorDemoNote: 'Демо-юниты нельзя редактировать. Сначала добавьте реальных юнитов или загрузите стартовый набор.',
+          editorPhotoUrlPlaceholder: 'URL фото…', editorBonusPct: 'Бонус %',
+          signNone: 'Без сигны', signLabel: 'Сигна', signBonusHint: 'Ник игрока даёт +N% к стоимости юнита',
         },
         en: {
-          brandSub: 'Value Lists & Trades',
-          navHome: 'Games', navList: 'Value List', navCalc: 'Calculator', navTrades: 'Live Trades', navAdmin: 'Admin',
+          brandSub: 'Official Trade Portal',
+          navHome: 'Games', navList: 'Value List', navCalc: 'Calculator', navTrades: 'Live Trades', navEditor: 'Editor', navAdmin: 'Admin',
           signIn: 'Sign In', signUp: 'Register', signOut: 'Sign Out',
           themeToLight: 'Light mode', themeToDark: 'Dark mode',
           dbOnline: 'DB Online', dbOffline: 'Offline / Demo',
-          footerNote: 'Unofficial community trade portal for Mruptime Games.',
+          footerNote: 'Official trade portal for Mruptime Games.',
           footerSaved: 'All updates and live trades sync via Supabase.',
           homeTitle: 'Select a Game',
           homeSubtitle: 'Up-to-date values, demand ratings, price history charts, trade calculator, and live trades.',
@@ -416,6 +422,11 @@
           act_perm_update: 'Permissions', act_rarity_save: 'Rarity Saved', act_rarity_delete: 'Rarity Deleted',
           act_banner_update: 'Banner Updated', act_seed_data: 'Seeded Starter Set',
           confirmBtn: 'Confirm', rlsHint: 'Database permission error. Make sure your role in profiles is owner or admin.',
+          editorTitle: 'Quick Editor', editorSubtitle: 'Spreadsheet table for fast edits of photos, values, demand, rarities, and stability.',
+          editorSearchPlaceholder: 'Search by name…', editorSavedRow: 'Saved: {name}', editorSaveBtn: 'Save',
+          editorNoRows: 'No units to display.', editorDemoNote: 'Demo items are read-only. Add real units or seed the starter set first.',
+          editorPhotoUrlPlaceholder: 'Photo URL…', editorBonusPct: 'Bonus %',
+          signNone: 'No sign', signLabel: 'Sign', signBonusHint: 'Player nickname adds +N% to unit value',
         },
       };
 
@@ -453,7 +464,7 @@
           { id: 'demo-atd-3', game_id: 'atd', category: 'units', name: 'Astro Upgraded Titan', rarity_id: 'demo-atd-excl', image_url: '', value: 8500, demand: 8, stability_text: 'Overpaid', stability_color: '#60a5fa', updated_at: new Date(nowMs - 11400000).toISOString(), isDemo: true },
           { id: 'demo-atd-4', game_id: 'atd', category: 'units', name: 'Scientist TV Man', rarity_id: 'demo-atd-excl', image_url: '', value: 8200, demand: 7, stability_text: 'Fluctuating', stability_color: '#eab308', updated_at: new Date(nowMs - 25200000).toISOString(), isDemo: true },
           { id: 'demo-atd-5', game_id: 'atd', category: 'units', name: 'Engineer Cameraman', rarity_id: 'demo-atd-excl', image_url: '', value: 7000, demand: 7, stability_text: 'Fluctuating', stability_color: '#eab308', updated_at: new Date(nowMs - 48000000).toISOString(), isDemo: true },
-          { id: 'demo-atd-6', game_id: 'atd', category: 'signed', name: 'Signed Titan Speaker', rarity_id: 'demo-atd-legend', image_url: '', value: 4500, demand: 8, stability_text: 'Rising', stability_color: '#22c55e', updated_at: new Date(nowMs - dayMs).toISOString(), isDemo: true },
+          { id: 'demo-atd-6', game_id: 'atd', category: 'signed', name: 'Mruptime', rarity_id: 'demo-atd-legend', image_url: '', value: 25, demand: 8, stability_text: 'Rising', stability_color: '#22c55e', updated_at: new Date(nowMs - dayMs).toISOString(), isDemo: true },
         ],
         ad: [
           { id: 'demo-ad-1', game_id: 'ad', category: 'units', name: 'Titan Alliance Core', rarity_id: 'demo-ad-excl', image_url: '', value: 24000, demand: 9, stability_text: 'Hyped', stability_color: '#f97316', updated_at: new Date(nowMs - 2100000).toISOString(), isDemo: true },
@@ -495,6 +506,8 @@
         adminRarityGame: 'atd',
         adminUserSearch: '',
         adminLogSearch: '',
+        editorSearch: '',
+        editorCategory: 'all',
         editingRarityId: null,
         listLayout: localStorage.getItem('mruptime_layout') || 'grid',
         favorites: loadJson('mruptime_favs', []),
@@ -598,6 +611,19 @@
       function formatDemand(d) {
         const n = Math.max(0, Math.min(10, Number(d) || 0));
         return (Number.isInteger(n) ? n : n.toFixed(1).replace(/\.0$/, '')) + '/10';
+      }
+      function formatUnitValue(unit, forceFull = false) {
+        if (!unit) return '0';
+        const val = Number(unit.value) || 0;
+        if ((unit.category || 'units') === 'signed') {
+          return `+${Number.isInteger(val) ? val : val.toFixed(1).replace(/\.0$/, '')}%`;
+        }
+        return formatValue(val, forceFull);
+      }
+      function getSignersForGame(gId) {
+        return getDisplayUnitsForGame(gId)
+          .filter((u) => (u.category || 'units') === 'signed')
+          .sort((a, b) => Number(b.value) - Number(a.value));
       }
       function demandColor(d) { const n = Number(d) || 0; return n >= 7 ? '#22c55e' : n >= 5 ? '#eab308' : '#ef4444'; }
       function translateStability(text) {
@@ -769,7 +795,6 @@
           if (permRes.error) {
             console.error('Permissions query error:', permRes.error);
           }
-          console.log('[AUTH] user id:', state.auth.user.id, 'profile data:', pRes.data);
           state.auth.profile = pRes.data || { id: state.auth.user.id, username: state.auth.user.user_metadata?.username || 'Player', role: 'user', created_at: state.auth.user.created_at };
           state.auth.perms = permRes.data || { user_id: state.auth.user.id, allowed_games: ['atd', 'ad'] };
           if (isAdminOrOwner()) await fetchAdminData(false);
@@ -884,7 +909,10 @@
           <header class="sticky top-0 z-40 border-b border-line bg-surface">
             <div class="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 h-14 flex items-center justify-between gap-2">
               <button type="button" data-nav="home" class="flex items-center gap-2.5 shrink-0 text-left group">
-                <span class="w-8 h-8 rounded-lg bg-elevated border border-line-strong text-accent flex items-center justify-center font-extrabold text-sm">M</span>
+                <span class="w-8 h-8 rounded-lg bg-elevated border border-line-strong text-accent flex items-center justify-center font-extrabold text-sm overflow-hidden">
+                  <img src="./picture.png" alt="Mruptime" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+                  <span style="display:none">M</span>
+                </span>
                 <div class="leading-tight">
                   <div class="text-sm font-extrabold tracking-tight text-ink group-hover:text-accent transition-colors flex items-center gap-1.5">
                     <span>MRUPTIME</span><span class="text-ink-3 font-semibold hidden sm:inline">VALUES</span>
@@ -900,11 +928,12 @@
                 ${navPill('list', t('navList'), 'list')}
                 ${navPill('calculator', t('navCalc'), 'calc')}
                 ${navPill('trades', t('navTrades'), 'trades')}
+                ${isEditorOrAbove() ? navPill('editor', t('navEditor'), 'edit') : ''}
                 ${canOpenAdmin() ? navPill('admin', t('navAdmin'), 'shield') : ''}
               </nav>
 
               <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                ${['list', 'calculator', 'trades'].includes(state.view) ? `
+                ${['list', 'calculator', 'trades', 'editor'].includes(state.view) ? `
                   <div class="hidden sm:flex items-center p-0.5 rounded-lg bg-elevated border border-line">
                     <button type="button" data-switch-game="atd" class="px-2.5 py-1 rounded-md text-xs font-bold ${state.gameId === 'atd' ? 'bg-accent text-[#111316]' : 'text-ink-2 hover:text-ink'}">ATD</button>
                     <button type="button" data-switch-game="ad" class="px-2.5 py-1 rounded-md text-xs font-bold ${state.gameId === 'ad' ? 'bg-accent text-[#111316]' : 'text-ink-2 hover:text-ink'}">AD</button>
@@ -920,7 +949,7 @@
               </div>
             </div>
             <div class="lg:hidden border-t border-line bg-surface px-2.5 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
-              ${navPill('home', t('navHome'), 'home')}${navPill('list', t('navList'), 'list')}${navPill('calculator', t('navCalc'), 'calc')}${navPill('trades', t('navTrades'), 'trades')}${canOpenAdmin() ? navPill('admin', t('navAdmin'), 'shield') : ''}
+              ${navPill('home', t('navHome'), 'home')}${navPill('list', t('navList'), 'list')}${navPill('calculator', t('navCalc'), 'calc')}${navPill('trades', t('navTrades'), 'trades')}${isEditorOrAbove() ? navPill('editor', t('navEditor'), 'edit') : ''}${canOpenAdmin() ? navPill('admin', t('navAdmin'), 'shield') : ''}
             </div>
           </header>`;
       }
@@ -1076,7 +1105,7 @@
                       </button>
                     </div></td>
                     <td class="px-3 py-2.5 text-xs font-bold whitespace-nowrap" style="color:${rC}">${escapeHtml(getRarityName(r))}</td>
-                    <td class="px-3 py-2.5 text-right font-extrabold tabular-nums text-ink whitespace-nowrap">${formatValue(u.value)}</td>
+                    <td class="px-3 py-2.5 text-right font-extrabold tabular-nums text-ink whitespace-nowrap">${formatUnitValue(u)}</td>
                     <td class="px-3 py-2.5 text-right font-bold tabular-nums whitespace-nowrap" style="color:${demandColor(u.demand)}">${formatDemand(u.demand)}</td>
                     <td class="px-3 py-2.5 text-xs font-semibold whitespace-nowrap" style="color:${sC}">${escapeHtml(translateStability(u.stability_text))}</td>
                     <td class="px-3 py-2.5 whitespace-nowrap"><button type="button" data-filter-trades-unit="${escapeHtml(u.id)}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border border-win/35 bg-win-soft text-win"><span class="w-1.5 h-1.5 rounded-full bg-win"></span>${escapeHtml(t('tradingBadge', { n: trN }))}</button></td>
@@ -1114,7 +1143,7 @@
                   ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(u.name)}" class="w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="hidden w-full h-full items-center justify-center">${unitFallbackSvg(rC, gId)}</div>` : `<div class="w-full h-full flex items-center justify-center">${unitFallbackSvg(rC, gId)}</div>`}
                 </button>
                 <div class="divide-y divide-line text-[13px] mb-3.5">
-                  <div class="flex items-center justify-between gap-2 py-2"><span class="text-ink-2 font-medium">${escapeHtml(t('labelValue'))}</span><span class="font-bold tabular-nums text-ink">${formatValue(u.value)}</span></div>
+                  <div class="flex items-center justify-between gap-2 py-2"><span class="text-ink-2 font-medium">${escapeHtml((u.category || 'units') === 'signed' ? t('editorBonusPct') : t('labelValue'))}</span><span class="font-bold tabular-nums ${(u.category || 'units') === 'signed' ? 'text-accent' : 'text-ink'}">${formatUnitValue(u)}</span></div>
                   <div class="flex items-center justify-between gap-2 py-2"><span class="text-ink-2 font-medium">${escapeHtml(t('labelDemand'))}</span><span class="font-bold tabular-nums" style="color:${demandColor(u.demand)}">${formatDemand(u.demand)}</span></div>
                   <div class="flex items-center justify-between gap-2 py-2"><span class="text-ink-2 font-medium">${escapeHtml(t('labelStability'))}</span><span class="font-semibold text-right truncate max-w-[140px]" style="color:${sC}">${escapeHtml(translateStability(u.stability_text))}</span></div>
                 </div>
@@ -1314,9 +1343,13 @@
         for (const it of (state.calc[gId]?.[side] || [])) {
           const u = getUnitByIdAny(it.unitId, gId);
           if (!u) continue;
-          const qty = Math.max(1, Number(it.qty) || 1), sub = (Number(u.value) || 0) * qty;
+          const qty = Math.max(1, Number(it.qty) || 1);
+          const signer = it.signerId ? getUnitByIdAny(it.signerId, gId) : null;
+          const signPct = signer && (signer.category || 'units') === 'signed' ? Math.max(0, Number(signer.value) || 0) : 0;
+          const unitVal = (u.category || 'units') === 'signed' ? 0 : (Number(u.value) || 0) * (1 + signPct / 100);
+          const sub = unitVal * qty;
           totalValue += sub; demandSum += (Number(u.demand) || 0) * qty; totalQty += qty;
-          items.push({ unit: u, qty, subtotal: sub });
+          items.push({ unit: u, qty, subtotal: sub, signer, signPct, unitVal });
         }
         return { items, totalValue, totalQty, avgDemand: totalQty ? demandSum / totalQty : 0 };
       }
@@ -1329,6 +1362,7 @@
       }
 
       function renderCalcColumn(gId, side, tot) {
+        const signers = getSignersForGame(gId);
         return `<div class="rounded-xl border border-line border-t-[3px] ${side === 'offer' ? 'border-t-accent' : 'border-t-win'} bg-card flex flex-col overflow-hidden">
           <div class="p-4 border-b border-line flex items-start justify-between gap-2 bg-elevated/40">
             <div><h2 class="text-base font-bold text-ink">${escapeHtml(side === 'offer' ? t('offerTitle') : t('requestTitle'))}</h2>
@@ -1337,11 +1371,17 @@
             <div class="text-right"><div class="text-[11px] text-ink-3 uppercase">${escapeHtml(t('totalValue'))}</div><div class="text-xl sm:text-2xl font-extrabold tabular-nums text-ink">${formatValue(tot.totalValue)}</div></div>
           </div>
           <div class="p-3 flex-1 space-y-2 min-h-[200px]">
-            ${!tot.items.length ? `<div class="h-full min-h-[170px] rounded-lg border border-dashed border-line-strong bg-elevated/30 flex items-center justify-center p-6 text-center text-sm text-ink-3">${escapeHtml(t('emptySideHint'))}</div>` : tot.items.map(({ unit, qty, subtotal }) => {
+            ${!tot.items.length ? `<div class="h-full min-h-[170px] rounded-lg border border-dashed border-line-strong bg-elevated/30 flex items-center justify-center p-6 text-center text-sm text-ink-3">${escapeHtml(t('emptySideHint'))}</div>` : tot.items.map(({ unit, qty, subtotal, signer, signPct, unitVal }) => {
               const rC = sanitizeHex(getRarityById(unit.rarity_id, gId)?.color), img = safeUrl(unit.image_url);
-              return `<div class="rounded-lg border border-line bg-elevated p-2.5 flex items-center gap-3" style="border-left:3px solid ${rC}">
+              const isSignedItem = (unit.category || 'units') === 'signed';
+              return `<div class="rounded-lg border border-line bg-elevated p-2.5 flex flex-wrap items-center gap-2.5" style="border-left:3px solid ${rC}">
                 <div class="w-11 h-11 rounded-md border border-line bg-canvas flex items-center justify-center overflow-hidden shrink-0">${img ? `<img src="${escapeHtml(img)}" alt="" class="w-full h-full object-contain p-0.5" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="hidden scale-50 items-center justify-center">${unitFallbackSvg(rC, gId)}</div>` : `<div class="scale-50 flex items-center justify-center">${unitFallbackSvg(rC, gId)}</div>`}</div>
-                <div class="flex-1 min-w-0"><div class="text-sm font-bold text-ink truncate">${escapeHtml(unit.name)}</div><div class="text-xs text-ink-2 tabular-nums">${formatValue(unit.value)} ${escapeHtml(t('eachUnit'))} · ${formatDemand(unit.demand)}</div></div>
+                <div class="flex-1 min-w-[140px]"><div class="text-sm font-bold text-ink truncate">${escapeHtml(unit.name)}${signPct ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-accent-soft text-accent text-[10px] font-bold">+${signPct}%</span>` : ''}</div><div class="text-xs text-ink-2 tabular-nums">${isSignedItem ? formatUnitValue(unit) : `${formatValue(unitVal)} ${escapeHtml(t('eachUnit'))}`} · ${formatDemand(unit.demand)}</div>
+                  ${!isSignedItem && signers.length ? `<select data-calc-signer="${escapeHtml(unit.id)}" data-side="${side}" class="mt-1 h-7 px-2 rounded-md border border-line bg-surface text-[11px] font-medium text-ink focus:outline-none focus:border-accent">
+                    <option value="">${escapeHtml(t('signNone'))}</option>
+                    ${signers.map((s) => `<option value="${escapeHtml(s.id)}" ${signer?.id === s.id ? 'selected' : ''}>${escapeHtml(s.name)} (+${Number(s.value) || 0}%)</option>`).join('')}
+                  </select>` : ''}
+                </div>
                 <div class="flex items-center gap-1 shrink-0">
                   <button type="button" data-calc-qty="-1" data-side="${side}" data-unit-id="${escapeHtml(unit.id)}" class="w-7 h-7 rounded-md border border-line-strong bg-surface hover:bg-hover flex items-center justify-center text-ink">${icon('minus', 'w-3.5 h-3.5')}</button>
                   <span class="w-7 text-center text-sm font-bold tabular-nums text-ink">${qty}</span>
@@ -1400,6 +1440,7 @@
           </div>`;
       }
 
+      /* Admin helpers */
       function renderAdminUsersList() {
         const q = state.adminUserSearch.trim().toLowerCase();
         const profiles = state.db.profiles.filter((p) => !q || (p.username || '').toLowerCase().includes(q) || (p.role || '').toLowerCase().includes(q));
@@ -1502,6 +1543,124 @@
             const det = l.details && typeof l.details === 'object' ? Object.entries(l.details).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}: ${v}`).join(' · ') : '—';
             return `<tr class="hover:bg-hover/40"><td class="px-4 py-2.5 text-xs text-ink-3 whitespace-nowrap">${escapeHtml(timeAgo(l.created_at))}</td><td class="px-3 py-2.5 font-semibold text-ink whitespace-nowrap">${escapeHtml(uName)}</td><td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-semibold border border-line bg-elevated text-ink-2">${escapeHtml(I18N[state.lang]['act_' + l.action] || l.action)}</span></td><td class="px-4 py-2.5 text-xs text-ink-2 font-mono break-all">${escapeHtml(det)}</td></tr>`;
           }).join('')}</tbody></table></div>`;
+      }
+
+      function renderEditorTableRows() {
+        const gId = state.gameId;
+        const q = state.editorSearch.trim().toLowerCase();
+        const cat = state.editorCategory;
+        const rarities = state.db.rarities.filter((r) => r.game_id === gId).sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+        const units = getDbUnitsForGame(gId)
+          .filter((u) => (cat === 'all' || (u.category || 'units') === cat) && (!q || (u.name || '').toLowerCase().includes(q)))
+          .sort((a, b) => Number(b.value) - Number(a.value));
+
+        if (!units.length) {
+          return `<tr><td colspan="9" class="px-4 py-10 text-center text-sm text-ink-3">${escapeHtml(state.db.units.some((u) => u.game_id === gId) ? t('editorNoRows') : t('editorDemoNote'))}</td></tr>`;
+        }
+
+        const canMeta = isAdminOrOwner() || hasPerm('can_add_units', gId);
+        const canVal = hasPerm('can_edit_value', gId);
+        const canDem = hasPerm('can_edit_demand', gId);
+        const canStab = hasPerm('can_edit_stability', gId);
+
+        return units.map((u) => {
+          const img = safeUrl(u.image_url);
+          const sC = sanitizeHex(u.stability_color, '#22c55e');
+          return `<tr class="hover:bg-hover/35 align-middle" data-editor-row="${escapeHtml(u.id)}">
+            <td class="px-3 py-2 min-w-[200px]">
+              <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-lg border border-line bg-canvas flex items-center justify-center overflow-hidden shrink-0">
+                  ${img ? `<img src="${escapeHtml(img)}" alt="" class="w-full h-full object-contain p-0.5" onerror="this.remove()" />` : icon('image', 'w-4 h-4 text-ink-3')}
+                </div>
+                <div class="flex-1 min-w-0 space-y-1">
+                  <input type="url" data-ed-field="image_url" value="${escapeHtml(u.image_url || '')}" ${canMeta ? '' : 'disabled'} placeholder="${escapeHtml(t('editorPhotoUrlPlaceholder'))}" class="w-full h-7 px-2 rounded border border-line bg-elevated text-[11px] text-ink disabled:opacity-50" />
+                  ${canMeta ? `<label class="inline-flex items-center gap-1 text-[10px] font-semibold text-accent hover:underline cursor-pointer">${icon('upload', 'w-3 h-3')}<span>${escapeHtml(t('fieldUploadPhoto'))}</span><input type="file" accept="image/*" data-ed-upload="${escapeHtml(u.id)}" class="hidden" /></label>` : ''}
+                </div>
+              </div>
+            </td>
+            <td class="px-2 py-2 min-w-[150px]">
+              <input type="text" data-ed-field="name" value="${escapeHtml(u.name)}" ${canMeta ? '' : 'disabled'} class="w-full h-8 px-2 rounded border border-line bg-elevated text-xs font-semibold text-ink disabled:opacity-50" />
+            </td>
+            <td class="px-2 py-2 min-w-[110px]">
+              <select data-ed-field="category" ${canMeta ? '' : 'disabled'} class="w-full h-8 px-1.5 rounded border border-line bg-elevated text-xs text-ink disabled:opacity-50">
+                ${CATEGORIES.map((c) => `<option value="${c}" ${(u.category || 'units') === c ? 'selected' : ''}>${escapeHtml(t('cat_' + c))}</option>`).join('')}
+              </select>
+            </td>
+            <td class="px-2 py-2 min-w-[125px]">
+              <select data-ed-field="rarity_id" ${canMeta ? '' : 'disabled'} class="w-full h-8 px-1.5 rounded border border-line bg-elevated text-xs text-ink disabled:opacity-50">
+                <option value="">${escapeHtml(t('noRarity'))}</option>
+                ${rarities.map((r) => `<option value="${escapeHtml(r.id)}" ${u.rarity_id === r.id ? 'selected' : ''}>${escapeHtml(getRarityName(r))}</option>`).join('')}
+              </select>
+            </td>
+            <td class="px-2 py-2 w-[110px]">
+              <input type="number" step="any" min="0" data-ed-field="value" value="${Number(u.value) || 0}" ${canVal ? '' : 'disabled'} class="w-full h-8 px-2 rounded border border-line bg-elevated text-xs font-bold tabular-nums text-ink disabled:opacity-50" />
+            </td>
+            <td class="px-2 py-2 w-[78px]">
+              <input type="number" step="0.5" min="0" max="10" data-ed-field="demand" value="${Number(u.demand) || 0}" ${canDem ? '' : 'disabled'} class="w-full h-8 px-2 rounded border border-line bg-elevated text-xs font-bold tabular-nums text-center text-ink disabled:opacity-50" />
+            </td>
+            <td class="px-2 py-2 min-w-[125px]">
+              <input type="text" data-ed-field="stability_text" value="${escapeHtml(u.stability_text || 'Stable')}" ${canStab ? '' : 'disabled'} class="w-full h-8 px-2 rounded border border-line bg-elevated text-xs text-ink disabled:opacity-50" />
+            </td>
+            <td class="px-2 py-2 w-[56px]">
+              <input type="color" data-ed-field="stability_color" value="${sC}" ${canStab ? '' : 'disabled'} class="w-9 h-8 p-0.5 rounded border border-line bg-elevated cursor-pointer disabled:opacity-50" />
+            </td>
+            <td class="px-3 py-2 text-right whitespace-nowrap">
+              <button type="button" data-ed-save="${escapeHtml(u.id)}" class="h-8 px-3 rounded-lg bg-accent hover:bg-accent-hover text-[#111316] text-xs font-bold">${escapeHtml(t('editorSaveBtn'))}</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      function renderEditorView() {
+        const gId = state.gameId, game = getGame(gId);
+        if (!isEditorOrAbove()) {
+          return `<div class="rounded-xl border border-line bg-card p-10 text-center max-w-lg mx-auto my-8">
+            <div class="w-12 h-12 rounded-lg bg-lose-soft text-lose mx-auto flex items-center justify-center mb-3">${icon('lock', 'w-5 h-5')}</div>
+            <h1 class="text-lg font-bold text-ink">${escapeHtml(t('adminDeniedTitle'))}</h1>
+            <p class="mt-1.5 text-sm text-ink-2">${escapeHtml(t('adminDeniedText'))}</p>
+          </div>`;
+        }
+        return `<div class="space-y-4">
+          <div class="pb-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-xl sm:text-2xl font-extrabold text-ink">${escapeHtml(t('editorTitle'))}</h1>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border border-line-strong bg-elevated text-ink-2">${escapeHtml(game.name)}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-ink-2 mt-1">${escapeHtml(t('editorSubtitle'))} · ${escapeHtml(t('signBonusHint'))}</p>
+            </div>
+            ${hasPerm('can_add_units', gId) ? `<button type="button" data-action="open-new-unit" class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg bg-accent hover:bg-accent-hover text-[#111316] text-xs font-bold shrink-0">${icon('plus', 'w-4 h-4')}<span>${escapeHtml(t('addUnit'))}</span></button>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex-1 min-w-[200px] max-w-sm">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none">${icon('search', 'w-4 h-4')}</span>
+              <input id="editor-search-input" type="text" value="${escapeHtml(state.editorSearch)}" placeholder="${escapeHtml(t('editorSearchPlaceholder'))}" class="w-full h-9 pl-9 pr-3 rounded-lg border border-line bg-surface text-sm text-ink focus:outline-none focus:border-accent" />
+            </div>
+            <div class="flex items-center gap-1 p-1 rounded-lg border border-line bg-surface overflow-x-auto no-scrollbar">
+              ${['all', ...CATEGORIES].map((c) => `<button type="button" data-editor-cat="${c}" class="px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap ${state.editorCategory === c ? 'bg-ink text-canvas' : 'text-ink-2 hover:text-ink hover:bg-hover'}">${escapeHtml(t('cat_' + c))}</button>`).join('')}
+            </div>
+          </div>
+          <div class="rounded-xl border border-line bg-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs min-w-[1040px]">
+                <thead>
+                  <tr class="border-b border-line bg-elevated text-[11px] font-semibold uppercase tracking-wide text-ink-3">
+                    <th class="px-3 py-2.5">${escapeHtml(t('fieldImage'))}</th>
+                    <th class="px-2 py-2.5">${escapeHtml(t('colUnit'))}</th>
+                    <th class="px-2 py-2.5">${escapeHtml(t('fieldCategory'))}</th>
+                    <th class="px-2 py-2.5">${escapeHtml(t('colRarity'))}</th>
+                    <th class="px-2 py-2.5">${escapeHtml(t('colValue'))} / %</th>
+                    <th class="px-2 py-2.5">${escapeHtml(t('colDemand'))}</th>
+                    <th class="px-2 py-2.5">${escapeHtml(t('colStability'))}</th>
+                    <th class="px-2 py-2.5">HEX</th>
+                    <th class="px-3 py-2.5 text-right">${escapeHtml(t('colActions'))}</th>
+                  </tr>
+                </thead>
+                <tbody id="editor-table-body" class="divide-y divide-line">${renderEditorTableRows()}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>`;
       }
 
       function renderAdminView() {
@@ -1792,7 +1951,7 @@
         renderFooter();
         const main = document.getElementById('main-root');
         if (!main) return;
-        const map = { list: renderListView, calculator: renderCalculatorView, trades: renderTradesView, admin: renderAdminView, profile: renderProfileView };
+        const map = { list: renderListView, calculator: renderCalculatorView, trades: renderTradesView, editor: renderEditorView, admin: renderAdminView, profile: renderProfileView };
         main.innerHTML = (map[state.view] || renderHome)();
         renderModal();
       }
@@ -1974,7 +2133,8 @@
           const { error } = await q;
           if (error) throw error;
           await writeAuditLog('rarity_save', { game: state.adminRarityGame, name: nameEn, color });
-          state.editingRarityId = null; toast(t('raritySaved'), 'success');
+          state.editingRarityId = null;
+          toast(t('raritySaved'), 'success');
           await fetchPublicData();
           if (isAdminOrOwner()) await fetchAdminData(false);
           render();
@@ -1996,12 +2156,65 @@
         }
       }
 
-      /* =======================================================================
-         7. GLOBAL EVENT DELEGATION & INTERACTIVE CHART TOOLTIP
-      ======================================================================= */
+      async function saveEditorRow(unitId) {
+        if (!sb) return toast(t('dbOffline'), 'error');
+        const row = document.querySelector(`[data-editor-row="${unitId}"]`);
+        const orig = state.db.units.find((x) => x.id === unitId);
+        if (!row || !orig) return;
+        const gId = orig.game_id;
+        const canMeta = isAdminOrOwner() || hasPerm('can_add_units', gId);
+        const canVal = hasPerm('can_edit_value', gId);
+        const canDem = hasPerm('can_edit_demand', gId);
+        const canStab = hasPerm('can_edit_stability', gId);
+        const getV = (f) => row.querySelector(`[data-ed-field="${f}"]`)?.value;
+
+        const payload = { updated_at: new Date().toISOString() };
+        const oldVal = Number(orig.value);
+        let newVal = oldVal;
+        if (canMeta) {
+          payload.image_url = (getV('image_url') || '').trim();
+          payload.name = (getV('name') || '').trim() || orig.name;
+          payload.category = getV('category') || orig.category || 'units';
+          payload.rarity_id = getV('rarity_id') || null;
+        }
+        if (canVal) {
+          const v = parseFloat(getV('value'));
+          if (!Number.isFinite(v) || v < 0) return toast(t('errUnitValue'), 'error');
+          payload.value = v;
+          newVal = v;
+        }
+        if (canDem) {
+          const d = parseFloat(getV('demand'));
+          if (!Number.isFinite(d) || d < 0 || d > 10) return toast(t('errUnitDemand'), 'error');
+          payload.demand = d;
+        }
+        if (canStab) {
+          payload.stability_text = (getV('stability_text') || '').trim() || 'Stable';
+          payload.stability_color = sanitizeHex(getV('stability_color'), '#22c55e');
+        }
+
+        const btn = row.querySelector(`[data-ed-save="${unitId}"]`);
+        if (btn) btn.disabled = true;
+        try {
+          let { error } = await sb.from('units').update(payload).eq('id', unitId);
+          if (error && /category/i.test(error.message)) { delete payload.category; ({ error } = await sb.from('units').update(payload).eq('id', unitId)); }
+          if (error) throw error;
+          if (canVal && newVal !== oldVal && state.db.hasHistoryTable) {
+            try { await sb.from('unit_value_history').insert({ unit_id: unitId, old_value: oldVal, new_value: newVal, changed_by: state.auth.user?.id || null }); } catch {}
+          }
+          await writeAuditLog('unit_update', { game: gId, name: payload.name || orig.name, value: canVal ? `${oldVal}→${newVal}` : undefined });
+          toast(t('editorSavedRow', { name: payload.name || orig.name }), 'success');
+          await fetchPublicData();
+          if (isAdminOrOwner()) await fetchAdminData(false);
+        } catch (err) {
+          toast(err.message || t('rlsHint'), 'error');
+          if (btn) btn.disabled = false;
+        }
+      }
+
       document.addEventListener('click', async (e) => {
         if (e.target.dataset?.backdrop === 'true') { state.modal = null; renderModal(); return; }
-        const el = e.target.closest('[data-nav],[data-action],[data-switch-game],[data-open-game],[data-set-layout],[data-set-compact],[data-filter-cat],[data-filter-rarity-pill],[data-toggle-fav],[data-open-history],[data-filter-trades-unit],[data-quick-add],[data-edit-unit],[data-open-picker],[data-picker-add],[data-calc-qty],[data-calc-remove],[data-calc-clear-side],[data-draft-add],[data-draft-remove],[data-delete-trade],[data-trade-to-calc],[data-copy-text],[data-stab-preset],[data-swatch-color],[data-admin-tab],[data-admin-rarity-game],[data-edit-rarity],[data-delete-rarity],[data-save-banner],[data-clear-banner],[data-save-perms]');
+        const el = e.target.closest('[data-nav],[data-action],[data-switch-game],[data-open-game],[data-set-layout],[data-set-compact],[data-filter-cat],[data-filter-rarity-pill],[data-toggle-fav],[data-open-history],[data-filter-trades-unit],[data-quick-add],[data-edit-unit],[data-open-picker],[data-picker-add],[data-calc-qty],[data-calc-remove],[data-calc-clear-side],[data-draft-add],[data-draft-remove],[data-delete-trade],[data-trade-to-calc],[data-copy-text],[data-stab-preset],[data-swatch-color],[data-admin-tab],[data-admin-rarity-game],[data-edit-rarity],[data-delete-rarity],[data-save-banner],[data-clear-banner],[data-save-perms],[data-editor-cat],[data-ed-save]');
         if (!el) return;
 
         if (el.dataset.nav) {
@@ -2131,6 +2344,8 @@
         if (el.dataset.saveBanner) { const gId = el.dataset.saveBanner; await saveGameBanner(gId, (document.getElementById(`banner-input-${gId}`)?.value || '').trim()); return; }
         if (el.dataset.clearBanner) { await saveGameBanner(el.dataset.clearBanner, ''); return; }
         if (el.dataset.savePerms) { await saveUserPermissions(el.dataset.savePerms); return; }
+        if (el.dataset.editorCat) { state.editorCategory = el.dataset.editorCat; render(); return; }
+        if (el.dataset.edSave) { await saveEditorRow(el.dataset.edSave); return; }
 
         switch (el.dataset.action) {
           case 'toggle-lang': state.lang = state.lang === 'ru' ? 'en' : 'ru'; render(); break;
@@ -2230,6 +2445,10 @@
           state.adminLogSearch = e.target.value;
           const box = document.getElementById('admin-logs-list');
           if (box) box.innerHTML = renderAdminLogsList();
+        } else if (id === 'editor-search-input') {
+          state.editorSearch = e.target.value;
+          const tb = document.getElementById('editor-table-body');
+          if (tb) tb.innerHTML = renderEditorTableRows();
         } else if (id === 'u-demand-range') {
           const val = e.target.value, num = document.getElementById('u-demand-num'), out = document.getElementById('u-demand-readout');
           if (num) num.value = val;
@@ -2278,6 +2497,25 @@
         } else if (el.dataset?.compareSelect && state.modal?.type === 'compare') {
           state.modal.data[el.dataset.compareSelect] = el.value;
           renderModal();
+        } else if (el.dataset?.calcSigner) {
+          const side = el.dataset.side, uId = el.dataset.calcSigner;
+          const item = (state.calc[state.gameId]?.[side] || []).find((x) => x.unitId === uId);
+          if (item) { item.signerId = el.value || ''; saveCalc(); render(); }
+        } else if (el.dataset?.edUpload) {
+          const unitId = el.dataset.edUpload, file = el.files?.[0];
+          if (!file) return;
+          try {
+            const publicUrl = await uploadImageToStorage(file, 'units');
+            if (!publicUrl) throw new Error(t('errUploadFailed'));
+            const row = document.querySelector(`[data-editor-row="${unitId}"]`);
+            const inp = row?.querySelector('[data-ed-field="image_url"]');
+            if (inp) inp.value = publicUrl;
+            toast(t('photoUploaded'), 'success');
+          } catch (err) {
+            toast(err.message || t('errUploadFailed'), 'error');
+          } finally {
+            el.value = '';
+          }
         } else if (id === 'u-game' && state.modal?.type === 'unit') {
           state.modal.data = {
             ...state.modal.data,
