@@ -575,7 +575,7 @@
         const bytes = new TextEncoder().encode(String(username || '').trim().toLowerCase());
         let hex = '';
         for (const b of bytes) hex += b.toString(16).padStart(2, '0');
-        return `u_${hex.slice(0, 56)}@users.mruptime.app`;
+        return `u_${hex.slice(0, 56)}@gmail.com`;
       }
       function safeUrl(url) {
         if (!url) return '';
